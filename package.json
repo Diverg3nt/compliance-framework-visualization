@@ -1,0 +1,30 @@
+{
+  "name": "compliance-framework-visualization",
+  "version": "1.0.0",
+  "description": "Interactive visualization of executive roles and compliance standards in an integrated quality assurance program",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve",
+    "serve": "python -m http.server 8000"
+  },
+  "keywords": [
+    "compliance",
+    "iso9001",
+    "iso27001",
+    "cmmi",
+    "cmmc",
+    "visualization",
+    "quality-assurance"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/compliance-framework-visualization.git"
+  },
+  "homepage": "https://github.com/yourusername/compliance-framework-visualization#readme",
+  "devDependencies": {},
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

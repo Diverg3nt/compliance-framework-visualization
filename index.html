@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integrated Compliance & Executive Alignment</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Integrated Quality Assurance & Compliance Framework</h1>
+        <p style="text-align: center; opacity: 0.8;">Navigate views to explore relationships and impacts</p>
+        
+        <!-- Tab Navigation -->
+        <div class="tab-navigation">
+            <button class="tab-button active" onclick="showView('overview')">Executive Overview</button>
+            <button class="tab-button" onclick="showView('matrix')">Impact Matrix</button>
+            <button class="tab-button" onclick="showView('process')">Integration Process</button>
+            <button class="tab-button" onclick="showView('standards')">Standards Deep Dive</button>
+        </div>
+        
+        <!-- Main Visualization -->
+        <div class="main-visualization" id="overviewView">
+            <div class="circular-layout">
+                <!-- SVG for connections -->
+                <svg class="connections-svg" id="connectionsSvg"></svg>
+                
+                <!-- Core Hub -->
+                <div class="core-hub" onclick="showIntegratedView()">
+                    <div class="core-hub-text">
+                        Integrated<br>Quality<br>Assurance<br>Program
+                    </div>
+                </div>
+                
+                <!-- Executive Nodes positioned in a circle -->
+                <div class="exec-node" style="top: 5%; left: 50%; transform: translateX(-50%);" onclick="showExecInfo('ceo')" data-exec="ceo">
+                    <div class="exec-title">CEO</div>
+                    <div class="exec-subtitle">Strategic Vision</div>
+                </div>
+                
+                <div class="exec-node" style="top: 25%; right: 10%;" onclick="showExecInfo('coo')" data-exec="coo">
+                    <div class="exec-title">COO</div>
+                    <div class="exec-subtitle">Operations</div>
+                </div>
+                
+                <div class="exec-node" style="bottom: 25%; right: 10%;" onclick="showExecInfo('cfo')" data-exec="cfo">
+                    <div class="exec-title">CFO</div>
+                    <div class="exec-subtitle">Financial</div>
+                </div>
+                
+                <div class="exec-node" style="bottom: 5%; left: 50%; transform: translateX(-50%);" onclick="showExecInfo('cgo')" data-exec="cgo">
+                    <div class="exec-title">CGO</div>
+                    <div class="exec-subtitle">Growth</div>
+                </div>
+                
+                <div class="exec-node" style="bottom: 25%; left: 10%;" onclick="showExecInfo('cao')" data-exec="cao">
+                    <div class="exec-title">CAO</div>
+                    <div class="exec-subtitle">Administration</div>
+                </div>
+                
+                <div class="exec-node" style="top: 25%; left: 10%;" onclick="showExecInfo('cto')" data-exec="cto">
+                    <div class="exec-title">CTO</div>
+                    <div class="exec-subtitle">Tech/QA/Security</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Standards Grid -->
+        <div class="compliance-grid">
+            <div class="compliance-card iso9001" onclick="showComplianceInfo('iso9001')">
+                <h4>ISO 9001</h4>
+                <p>Quality Management</p>
+            </div>
+            <div class="compliance-card iso27001" onclick="showComplianceInfo('iso27001')">
+                <h4>ISO 27001</h4>
+                <p>Information Security</p>
+            </div>
+            <div class="compliance-card iso20000" onclick="showComplianceInfo('iso20000')">
+                <h4>ISO 20000-1</h4>
+                <p>Service Management</p>
+            </div>
+            <div class="compliance-card cmmi-sw" onclick="showComplianceInfo('cmmi-sw')">
+                <h4>CMMI-SW</h4>
+                <p>Software Maturity</p>
+            </div>
+            <div class="compliance-card cmmi-dev" onclick="showComplianceInfo('cmmi-dev')">
+                <h4>CMMI-DEV</h4>
+                <p>Development Maturity</p>
+            </div>
+            <div class="compliance-card scrm" onclick="showComplianceInfo('scrm')">
+                <h4>SCRM/CSCRM</h4>
+                <p>Supply Chain Risk</p>
+            </div>
+            <div class="compliance-card cmmc-l1" onclick="showComplianceInfo('cmmc-l1')">
+                <h4>CMMC L1</h4>
+                <p>Cybersecurity Basic</p>
+            </div>
+            <div class="compliance-card cmmc-l2" onclick="showComplianceInfo('cmmc-l2')">
+                <h4>CMMC L2</h4>
+                <p>Cybersecurity Advanced</p>
+            </div>
+        </div>
+        
+        <!-- Dynamic Info Panel -->
+        <div class="info-panel" id="infoPanel">
+            <h2 id="infoPanelTitle">Select an element to view details</h2>
+            <div id="infoPanelContent"></div>
+        </div>
+        
+        <!-- Matrix View -->
+        <div class="matrix-container" id="matrixView">
+            <h2>Executive Compliance Impact Matrix</h2>
+            <table class="matrix-table">
+                <thead>
+                    <tr>
+                        <th>Standard</th>
+                        <th>CEO</th>
+                        <th>COO</th>
+                        <th>CFO</th>
+                        <th>CGO</th>
+                        <th>CAO</th>
+                        <th>CTO</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>ISO 9001</strong></td>
+                        <td class="impact-medium">Strategic</td>
+                        <td class="impact-high">Process Owner</td>
+                        <td class="impact-low">Budget</td>
+                        <td class="impact-medium">Customer Focus</td>
+                        <td class="impact-medium">HR Processes</td>
+                        <td class="impact-high">Implementation</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ISO 27001</strong></td>
+                        <td class="impact-medium">Risk Owner</td>
+                        <td class="impact-medium">Operations Security</td>
+                        <td class="impact-high">Financial Risk</td>
+                        <td class="impact-medium">Customer Trust</td>
+                        <td class="impact-low">Policy</td>
+                        <td class="impact-high">Technical Lead</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ISO 20000-1</strong></td>
+                        <td class="impact-low">Service Strategy</td>
+                        <td class="impact-high">Service Delivery</td>
+                        <td class="impact-medium">Service Cost</td>
+                        <td class="impact-high">Customer SLAs</td>
+                        <td class="impact-low">Support</td>
+                        <td class="impact-high">Service Design</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CMMI-SW</strong></td>
+                        <td class="impact-low">Innovation</td>
+                        <td class="impact-medium">Delivery</td>
+                        <td class="impact-low">ROI</td>
+                        <td class="impact-medium">Product Quality</td>
+                        <td class="impact-low">Training</td>
+                        <td class="impact-high">Maturity Lead</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CMMI-DEV</strong></td>
+                        <td class="impact-low">Product Strategy</td>
+                        <td class="impact-high">Dev Operations</td>
+                        <td class="impact-medium">Dev Cost</td>
+                        <td class="impact-high">Time to Market</td>
+                        <td class="impact-low">Team Structure</td>
+                        <td class="impact-high">Process Owner</td>
+                    </tr>
+                    <tr>
+                        <td><strong>SCRM/CSCRM</strong></td>
+                        <td class="impact-high">Strategic Risk</td>
+                        <td class="impact-high">Vendor Mgmt</td>
+                        <td class="impact-high">Financial Risk</td>
+                        <td class="impact-medium">Partner Risk</td>
+                        <td class="impact-medium">Contracts</td>
+                        <td class="impact-high">Technical Assessment</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CMMC L1</strong></td>
+                        <td class="impact-medium">Compliance</td>
+                        <td class="impact-medium">Basic Controls</td>
+                        <td class="impact-low">Compliance Cost</td>
+                        <td class="impact-medium">Fed Contracts</td>
+                        <td class="impact-low">Policy</td>
+                        <td class="impact-high">Implementation</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CMMC L2</strong></td>
+                        <td class="impact-high">Strategic Compliance</td>
+                        <td class="impact-high">Advanced Controls</td>
+                        <td class="impact-high">Investment</td>
+                        <td class="impact-high">Contract Eligibility</td>
+                        <td class="impact-medium">Governance</td>
+                        <td class="impact-high">Technical Lead</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Process Flow View -->
+        <div class="process-flow" id="processView">
+            <h2>Integration Implementation Process</h2>
+            <div class="flow-step">
+                <h3>1. Assessment & Gap Analysis</h3>
+                <p>Map current state against all standards, identify overlapping requirements, and determine unified approach.</p>
+            </div>
+            <div class="flow-step">
+                <h3>2. Executive Alignment</h3>
+                <p>Ensure each executive understands their role in the integrated system and commits resources.</p>
+            </div>
+            <div class="flow-step">
+                <h3>3. Process Integration</h3>
+                <p>Merge common processes, eliminate redundancies, and create unified documentation structure.</p>
+            </div>
+            <div class="flow-step">
+                <h3>4. Technology Enablement</h3>
+                <p>Implement tools and systems that support multiple standards simultaneously.</p>
+            </div>
+            <div class="flow-step">
+                <h3>5. Training & Culture</h3>
+                <p>Develop comprehensive training program emphasizing integrated approach and continuous improvement.</p>
+            </div>
+            <div class="flow-step">
+                <h3>6. Continuous Monitoring</h3>
+                <p>Establish KPIs, dashboards, and regular reviews to ensure ongoing compliance and improvement.</p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
